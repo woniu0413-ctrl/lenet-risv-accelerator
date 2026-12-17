@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 505" width="1080" height="505" font-family="Segoe UI,Microsoft YaHei,sans-serif"><title>整网   /   E203 从 Conv1 到 FC3 的七次启动</title><rect width="1080" height="505" fill="#f5f8fc" rx="14"/>
+<text x="28" y="42" text-anchor="start" fill="#163252" font-size="25" font-weight="700">整网   /   E203 从 Conv1 到 FC3 的七次启动</text>
+<text x="28" y="88" text-anchor="start" fill="#49637b" font-size="17" font-weight="400">层</text>
+<text x="770" y="88" text-anchor="start" fill="#49637b" font-size="17" font-weight="400">忙周期</text>
+<text x="928" y="88" text-anchor="start" fill="#49637b" font-size="17" font-weight="400">写回字节</text>
+<rect x="182" y="106" width="550" height="30" fill="#e0e9f3" rx="3"/>
+<rect x="182.0" y="106" width="86.43404255319149" height="30" fill="#007969" rx="3"/>
+<text x="28" y="127" text-anchor="start" fill="#163252" font-size="17" font-weight="600">Conv1 + ReLU</text>
+<text x="770" y="127" text-anchor="start" fill="#163252" font-size="18" font-weight="400">20,311</text>
+<text x="928" y="127" text-anchor="start" fill="#163252" font-size="18" font-weight="400">3,456</text>
+<rect x="182" y="152" width="550" height="30" fill="#e0e9f3" rx="3"/>
+<rect x="268.6255319148936" y="152" width="29.417021276595744" height="30" fill="#2455a3" rx="3"/>
+<text x="28" y="173" text-anchor="start" fill="#163252" font-size="17" font-weight="600">Pool1</text>
+<text x="770" y="173" text-anchor="start" fill="#163252" font-size="18" font-weight="400">6,912</text>
+<text x="928" y="173" text-anchor="start" fill="#163252" font-size="18" font-weight="400">864</text>
+<rect x="182" y="198" width="550" height="30" fill="#e0e9f3" rx="3"/>
+<rect x="298.1914893617021" y="198" width="56.51914893617021" height="30" fill="#007969" rx="3"/>
+<text x="28" y="219" text-anchor="start" fill="#163252" font-size="17" font-weight="600">Conv2 + ReLU</text>
+<text x="770" y="219" text-anchor="start" fill="#163252" font-size="18" font-weight="400">13,281</text>
+<text x="928" y="219" text-anchor="start" fill="#163252" font-size="18" font-weight="400">1,024</text>
+<rect x="182" y="244" width="550" height="30" fill="#e0e9f3" rx="3"/>
+<rect x="354.8595744680851" y="244" width="8.719148936170212" height="30" fill="#2455a3" rx="3"/>
+<text x="28" y="265" text-anchor="start" fill="#163252" font-size="17" font-weight="600">Pool2</text>
+<text x="770" y="265" text-anchor="start" fill="#163252" font-size="18" font-weight="400">2,048</text>
+<text x="928" y="265" text-anchor="start" fill="#163252" font-size="18" font-weight="400">256</text>
+<rect x="182" y="290" width="550" height="30" fill="#e0e9f3" rx="3"/>
+<rect x="363.73617021276596" y="290" width="263.4936170212766" height="30" fill="#2455a3" rx="3"/>
+<text x="28" y="311" text-anchor="start" fill="#163252" font-size="17" font-weight="600">FC1 + ReLU</text>
+<text x="770" y="311" text-anchor="start" fill="#163252" font-size="18" font-weight="400">61,920</text>
+<text x="928" y="311" text-anchor="start" fill="#163252" font-size="18" font-weight="400">120</text>
+<rect x="182" y="336" width="550" height="30" fill="#e0e9f3" rx="3"/>
+<rect x="627.391489361702" y="336" width="87.22127659574468" height="30" fill="#2455a3" rx="3"/>
+<text x="28" y="357" text-anchor="start" fill="#163252" font-size="17" font-weight="600">FC2 + ReLU</text>
+<text x="770" y="357" text-anchor="start" fill="#163252" font-size="18" font-weight="400">20,496</text>
+<text x="928" y="357" text-anchor="start" fill="#163252" font-size="18" font-weight="400">84</text>
+<rect x="182" y="382" width="550" height="30" fill="#e0e9f3" rx="3"/>
+<rect x="714.7659574468086" y="382" width="7.323404255319149" height="30" fill="#2455a3" rx="3"/>
+<text x="28" y="403" text-anchor="start" fill="#163252" font-size="17" font-weight="600">FC3</text>
+<text x="770" y="403" text-anchor="start" fill="#163252" font-size="18" font-weight="400">1,720</text>
+<text x="928" y="403" text-anchor="start" fill="#163252" font-size="18" font-weight="400">10</text>
+<text x="182.0" y="448" text-anchor="middle" fill="#49637b" font-size="16" font-weight="400">0.0</text>
+<text x="288.3829787234042" y="448" text-anchor="middle" fill="#49637b" font-size="16" font-weight="400">0.5</text>
+<text x="394.7659574468085" y="448" text-anchor="middle" fill="#49637b" font-size="16" font-weight="400">1.0</text>
+<text x="501.1489361702128" y="448" text-anchor="middle" fill="#49637b" font-size="16" font-weight="400">1.5</text>
+<text x="607.531914893617" y="448" text-anchor="middle" fill="#49637b" font-size="16" font-weight="400">2.0</text>
+<text x="713.9148936170212" y="448" text-anchor="middle" fill="#49637b" font-size="16" font-weight="400">2.5</text>
+<text x="28" y="482" text-anchor="start" fill="#49637b" font-size="17" font-weight="400">横轴为相对 Conv1 启动的时间（ms）。色条从启动到采到 done，未计入输入装载和串口打印。</text>
+</svg>

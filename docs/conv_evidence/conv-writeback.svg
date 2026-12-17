@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 590" width="1080" height="590" font-family="Segoe UI,Microsoft YaHei,sans-serif"><title>卷积 IP   /   样本 0000 的上升沿采样值</title><rect width="1080" height="590" fill="#f5f8fc" rx="14"/>
+<text x="28" y="42" text-anchor="start" fill="#163252" font-size="25" font-weight="700">卷积 IP   /   样本 0000 的上升沿采样值</text>
+<text x="28" y="84" text-anchor="start" fill="#007969" font-size="20" font-weight="600">Conv1   ·   首组 6 次写回</text>
+<text x="28" y="126" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">时间 (ns)</text>
+<text x="28" y="171" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">wr_en</text>
+<text x="28" y="216" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">wr_addr</text>
+<text x="28" y="261" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">wr_data</text>
+<rect x="160" y="102" width="107" height="177" fill="#e6ecf4" rx="3"/>
+<text x="214" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35150</text>
+<path d="M160 178 V178 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="214" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">—</text>
+<text x="214" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">—</text>
+<rect x="270" y="102" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="324" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35170</text>
+<path d="M270 178 V156 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="324" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<text x="324" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">3</text>
+<rect x="380" y="102" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="434" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35190</text>
+<path d="M380 156 V156 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="434" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">576</text>
+<text x="434" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<rect x="490" y="102" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="544" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35210</text>
+<path d="M490 156 V156 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="544" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">1152</text>
+<text x="544" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<rect x="600" y="102" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="654" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35230</text>
+<path d="M600 156 V156 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="654" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">1728</text>
+<text x="654" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<rect x="710" y="102" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="764" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35250</text>
+<path d="M710 156 V156 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="764" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">2304</text>
+<text x="764" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">6</text>
+<rect x="820" y="102" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="874" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35270</text>
+<path d="M820 156 V156 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="874" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">2880</text>
+<text x="874" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<rect x="930" y="102" width="107" height="177" fill="#e6ecf4" rx="3"/>
+<text x="984" y="126" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">35290</text>
+<path d="M930 156 V178 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="984" y="217" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">—</text>
+<text x="984" y="262" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">—</text>
+<text x="28" y="334" text-anchor="start" fill="#007969" font-size="20" font-weight="600">Conv2   ·   首组写回的前 7 个通道</text>
+<text x="28" y="376" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">时间 (ns)</text>
+<text x="28" y="421" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">wr_en</text>
+<text x="28" y="466" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">wr_addr</text>
+<text x="28" y="511" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">wr_data</text>
+<rect x="160" y="352" width="107" height="177" fill="#e6ecf4" rx="3"/>
+<text x="214" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523610</text>
+<path d="M160 428 V428 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="214" y="467" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">—</text>
+<text x="214" y="512" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">—</text>
+<rect x="270" y="352" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="324" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523630</text>
+<path d="M270 428 V406 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="324" y="467" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<text x="324" y="512" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<rect x="380" y="352" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="434" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523650</text>
+<path d="M380 406 V406 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="434" y="467" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">64</text>
+<text x="434" y="512" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<rect x="490" y="352" width="107" height="177" fill="#c4f1e5" rx="3"/>
+<text x="544" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523670</text>
+<path d="M490 406 V406 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="544" y="467" text-anchor="middle" fill="#007969" font-size="20" font-weight="600">128</text>
+<text x="544" y="512" text-anchor="middle" fill="#007969" font-size="20" font-weight="600">4</text>
+<rect x="600" y="352" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="654" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523690</text>
+<path d="M600 406 V406 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="654" y="467" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">192</text>
+<text x="654" y="512" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">0</text>
+<rect x="710" y="352" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="764" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523710</text>
+<path d="M710 406 V406 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="764" y="467" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">256</text>
+<text x="764" y="512" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">5</text>
+<rect x="820" y="352" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="874" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523730</text>
+<path d="M820 406 V406 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="874" y="467" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">320</text>
+<text x="874" y="512" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">11</text>
+<rect x="930" y="352" width="107" height="177" fill="#ffffff" rx="3"/>
+<text x="984" y="376" text-anchor="middle" fill="#49637b" font-size="17" font-weight="400">523750</text>
+<path d="M930 406 V406 h110" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round"/>
+<text x="984" y="467" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">384</text>
+<text x="984" y="512" text-anchor="middle" fill="#163252" font-size="20" font-weight="600">22</text>
+<text x="28" y="565" text-anchor="start" fill="#49637b" font-size="18" font-weight="400">每列相隔 20 ns。绿色列对应 Conv2 第三张输出图左上角，地址 128 写入 4。</text>
+</svg>

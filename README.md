@@ -1,6 +1,6 @@
 # 课题3 Lenet 手写识别加速器代码说明
 
-[卷积变更、代码结构与验证入口](docs/conv_evidence/README.md)
+[卷积原理与硬件设计](docs/conv_lab.md) · [文件清单与分步复现](docs/conv_evidence/README.md) · [高云工程](gowin_prj/README.md)
 
 本项目使用 MNIST 训练 LeNet，将浮点模型转换为 INT8 整数模型，再用 C 复现推理，为后续 E203 SoC 与 Verilog 加速器提供参考。使用的开发板为tang mega 138K。
 
@@ -16,6 +16,9 @@
 | Python INT8，10000 张 | 准确率 98.86%                                 | `results/quantization/quantization_metrics.json` |
 | C 完整网络，10 张     | 每张 8 个 INT8 检查点全部一致                 | `results/c_validation/lenet_int8_10samples.log`  |
 | C 完整网络，10000 张  | 准确率 98.86%，与 Python INT8 预测一致率 100% | `results/c_validation/full_test_metrics.json`    |
+| 卷积 IP，10 张 × 2 层 | 44,800 个累加值与 44,800 个激活值一致 | [逐层结果](docs/conv_evidence/conv.log) |
+| E203 整网仿真，样本 0000 | 七层写回 5,814 字节，串口输出 `FULL=7` | [波形核对](docs/conv_evidence/wave.log) |
+| E203 卷积测速，样本 0000 | 含传输的两层独立计时合计加速 86.92 倍，实板待测 | [计时记录](docs/conv_evidence/bench.log) |
 
 ## 2. 主流程
 
@@ -23,11 +26,11 @@
 
 ### E203 与 LeNet 硬件加速器系统架构
 
-E203 通过 ICB 写入图像并启动加速器。网络控制器依次调度两组卷积、ReLU 和池化，再执行三层全连接。FC1 和 FC2 使用 ReLU，FC3 保留有符号分数。E203 读回 10 个分数，取最高分对应的数字，通过 UART0 返回上位机。
+E203 通过 ICB 写入图像并启动加速器。E203 固件逐层启动两组卷积、ReLU 和池化，再执行三层全连接。FC1 和 FC2 使用 ReLU，FC3 保留有符号分数。E203 读回 10 个分数，取最高分对应的数字，通过 UART0 返回上位机。
 
 ```mermaid
 flowchart TD
-    A[PC端] --> |发送手写数字图片| B[UART 串口]
+    A[PC端] --> |发送手写数字图片（待实现）| B[UART 串口]
     subgraph FPGA["Tang Mega 138K FPGA"]
         B --> C[E203 RISC-V 处理器]
         C --> D[ICB 总线]
@@ -56,7 +59,7 @@ MNIST 图片和标签
   → C 完整网络：卷积 → 池化 → 卷积 → 池化 → 三层全连接
       ├─ test_lenet：逐层检查整数结果
       └─ evaluate_lenet：检查完整测试集准确率和预测一致率
-  → RTL 模块：激活、池化、全连接、算子控制、权重 ROM 与特征图 RAM
+  → RTL 模块：卷积、激活、池化、全连接、算子控制、权重 ROM 与特征图 RAM
   → E203 板级工程 → ICB 集成 → FPGA 上板
 ```
 
@@ -73,6 +76,8 @@ rtl/core/      E203 处理器与 SoC 源码
 rtl/ip/        LeNet 硬件算子与控制模块
 rtl/board/     Tang Mega 138K 31002 板级顶层
 sim/           系统与算子仿真文件
+tb/            卷积测试台
+docs/          卷积设计说明、复现步骤与验证记录
 firmware/      E203 板端程序和 BSP
 gowin_prj/     高云工程、31002 引脚及时钟约束
 tools/         辅助工具
@@ -86,6 +91,7 @@ README.md      使用说明
 | `rtl/ip/activation.v`        | 再量化、饱和与可选 ReLU，已进行算子仿真                                                                   |
 | `rtl/ip/pool.v`              | 2×2 最大池化，已进行算子仿真                                                                             |
 | `rtl/ip/fc.v`                | 全连接计算，已进行算子仿真                                                                                |
+| `rtl/ip/conv.v` | Conv1 和 Conv2 共用卷积核心，分别启用 6 路和 16 路乘加器 |
 | `rtl/ip/ops.v`               | 卷积、池化与全连接算子选择和控制，已进行算子仿真                                                                |
 | `rtl/ip/weight_rom.v`        | 读取 Conv1、Conv2、FC1、FC2、FC3 的 INT8 权重、INT32 偏置及再量化参数，按层和地址同步读取，已测试全连接参数读取 |
 | `rtl/ip/feature_ram.v`       | 两块各 3456 字节的 INT8 特征图缓冲区，已测试写回和读回                                                      |
@@ -99,7 +105,7 @@ README.md      使用说明
 | `gowin_prj/lenet_31002.sdc`  | 50 MHz 时钟约束                                                                                           |
 | `tang_mega_138K_pins.cst`    | 开发板全引脚参考文件                                                                                      |
 
-池化、全连接、权重和特征存储器已接入系统。板级顶层已通过 Icarus 编译，高云综合、时序和实板运行仍待验证。
+卷积、池化、全连接、权重和特征存储器已接入系统。板级顶层已通过 Icarus 编译，高云综合、时序和实板运行仍待验证。
 
 ### Python
 
@@ -270,4 +276,4 @@ python python/export_c_eval.py
 
 ## 8. 后续工作
 
-下一步与卷积模块负责人确认输出位宽、激活和量化接口，再接入卷积、整网调度、串口图片接收和上板计时。保留实验、排错、版本和 AI 使用记录。性能对比使用 RISC-V 上的软件与硬件方案，并采用同一硬件计时基准。
+卷积、激活和整网调度已经通过联合仿真。当前固件使用内嵌样本，后续需完成串口图片接收、高云综合与布局布线、上板验证和计时。保留实验、排错、版本和 AI 使用记录。性能对比使用 RISC-V 上的软件与硬件方案，并采用同一硬件计时基准。

@@ -11,11 +11,11 @@
 | rxp       | Y14  | GPIO16，UART0 接收 |
 | txp       | U15  | GPIO17，UART0 发送 |
 
-板级顶层连接 E203、时钟、复位及串口（UART0）。片内总线（ICB）第 5 路接入 `lenet_icb_reg.v`，基址为 `0x10014000`，其中 `0x10014004` 保留回读练习功能。池化、全连接及存储器已连接，卷积尚未接入。综合前应检查指令紧耦合存储器（ITCM）镜像，仓库中的旧串口示例镜像与新固件不同。参见[构建与验收说明](../firmware/lenet/README.md)。
+板级顶层连接 E203、时钟、复位及串口（UART0）。片内总线（ICB）第 5 路接入 `lenet_icb_reg.v`，基址为 `0x10014000`，其中 `0x10014004` 保留回读练习功能。两层卷积、池化、全连接及存储器已经接入，整网已通过样本 0000 联合仿真。综合前应检查指令紧耦合存储器（ITCM）镜像，仓库中的旧串口示例镜像与新固件不同。参见[构建与验收说明](../firmware/lenet/README.md)。
 
 ## LeNet 算子源码
 
-`lenet_31002.gprj` 已收录 `rtl/ip/` 下的 activation.v、pool.v、fc.v 和 ops.v。器件为 GW5AST-LV138PG484AC1/I0 B，系统时钟为 50 MHz。算子模块使用片内存储器接口，不分配板级引脚。
+`lenet_31002.gprj` 已收录 `rtl/ip/` 下的 activation.v、conv.v、pool.v、fc.v 和 ops.v。器件为 GW5AST-LV138PG484AC1/I0 B，系统时钟为 50 MHz。算子模块使用片内存储器接口，不分配板级引脚。
 
 ## 接口
 
@@ -55,3 +55,13 @@ iverilog -g2012 -s tb_lenet_ops -o "$out/sim/ops" sim/tb_lenet_ops.sv rtl/ip/{ac
 software 保存 PC 测试入口与可复用的纯 C 运算。firmware/lenet/src 放 E203 的 main.c、ICB 驱动、串口与计时逻辑。按需在固件构建清单中直接引用 software 下的运算源文件。不要链接 test_lenet.c 或 evaluate_lenet.c，两者均包含 main。fc_int8.c 依赖 conv_int8.c 中的 lenet_requantize。
 
 当前 ITCM 和 DTCM 各 16 KiB，链接脚本将 .rodata 放到 DTCM。完整 C 模型需先扩容并调整只读参数布局，或分层加载。Debug 里已有的 ram.hex 属于旧示例，不能作为 LeNet 固件验证依据。
+
+## 从仿真切换到板上验证
+
+以下为待执行步骤。先核对板卡丝印、器件版本与工程约束。板号或器件不匹配时，先按实物核对引脚和约束。
+
+1. 按[复现指南](../docs/conv_evidence/README.md)分别构建 `full` 和 `bench`，记录两次输出的构建目录。前者用于整网分类，后者用于计时。
+2. 复制完整工程并保留相对目录结构。将选定构建目录里的 `firmware/lenet/Debug/ram.hex` 放到工程副本同一路径。检查 `images.sha256` 中的镜像摘要及权重 ROM 文件路径。两种固件分别构建下载文件。
+3. 打开工程，确认 `conv.v` 已启用。运行综合和布局布线，记录逻辑、乘法器、片上 RAM 占用以及 50 MHz 约束下的时序裕量。检查未约束路径与时序违例，再生成下载文件。
+4. 使用 Programmer 识别器件并下载对应文件。打开 UART0 对应的串口，设为 115200、8 数据位、无校验、1 停止位，复位后保存输出。
+5. `full` 预期看到 `FULL=7`。`bench` 需保存两层各四个计数和 `BENCH_OK`，以实板读数重算加速比。记录板号、工程版本、时钟和镜像摘要。仿真读数不能填作板测数据。
