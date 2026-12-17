@@ -46,7 +46,25 @@ module lenet_icb_reg (
     wire [6:0] param_addr;
     wire signed [31:0] bias, multiplier;
     wire [5:0] shift;
+`ifdef LENET_RAW_BENCH
+    // Dedicated benchmark only. Read the final INT32 word via DATA_READ
+    // in the opposite bank. Normal network builds have no extra RAM.
+    wire signed [31:0] raw_out;
+    reg [31:0] raw_words [0:3455];
+    reg [31:0] raw_q;
+    reg raw_bank;
+    wire raw_op = op==5 || op==6;
+    wire ram_wr_en = (wr_en && !raw_op) || host_write;
+    always @(posedge clk) begin
+        if (wr_en && raw_op) begin
+            raw_words[wr_addr] <= raw_out;
+            raw_bank <= !bank;
+        end
+        if (host_read) raw_q <= raw_words[data_addr];
+    end
+`else
     wire ram_wr_en = wr_en || host_write;
+`endif
     wire ram_wr_bank = wr_en ? !bank : bank;
     wire [11:0] ram_wr_addr = wr_en ? wr_addr : data_addr;
     wire [7:0] ram_wr_data = wr_en ? wr_data : cmd_wdata[7:0];
@@ -69,6 +87,9 @@ module lenet_icb_reg (
         .rd_en(rd_en), .rd_addr(rd_addr), .rd_data(rd_data),
         .weight_addr(weight_addr), .param_addr(param_addr), .weight_data(weight_data),
         .bias(bias), .multiplier(multiplier), .shift(shift),
+`ifdef LENET_RAW_BENCH
+        .raw_out(raw_out),
+`endif
         .wr_en(wr_en), .wr_addr(wr_addr), .wr_data(wr_data)
     );
 
@@ -95,7 +116,12 @@ module lenet_icb_reg (
                 // RAM 在上一拍接收地址，本拍锁存符号扩展后的数据。
                 read_pending <= 0;
                 rsp_valid <= 1;
-                rsp_rdata <= {{24{rd_data[7]}}, rd_data};
+`ifdef LENET_RAW_BENCH
+                if (raw_op && done_latched && bank==raw_bank)
+                    rsp_rdata <= raw_q;
+                else
+`endif
+                    rsp_rdata <= {{24{rd_data[7]}}, rd_data};
             end else if (rsp_valid && rsp_ready) begin
                 rsp_valid <= 0;
             end else if (accept) begin

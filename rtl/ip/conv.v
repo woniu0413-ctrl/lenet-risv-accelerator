@@ -7,6 +7,9 @@ module lenet_conv(
     output [14:0] weight_addr, output [6:0] param_addr,
     input signed [7:0] weight_data, input signed [31:0] bias, multiplier,
     input [5:0] shift,
+`ifdef LENET_RAW_BENCH
+    output signed [31:0] raw_out,
+`endif
     output wr_en, output [11:0] wr_addr, output signed [7:0] wr_data
 );
     localparam IDLE=0, LOAD=1, FLUSH=2, READ=3, LAST=4, SEND=5, DRAIN=6;
@@ -47,8 +50,15 @@ module lenet_conv(
                 acc[g] <= (delayed_tap==0 ? b[g] : acc[g]) + product;
         end
     end endgenerate
+`ifdef LENET_RAW_BENCH
+    // Dedicated Conv-only benchmark image. Commit one signed word per SEND.
+    assign wr_en = state==SEND;
+    assign raw_out = acc[lane];
+    assign wr_data = 8'd0;
+`else
     lenet_activation quant(clk,rst_n,state==SEND,acc[lane],m[lane],s[lane],
                            1'b1,wr_en,wr_data);
+`endif
 
     always @(posedge clk or negedge rst_n)
         if(!rst_n) begin

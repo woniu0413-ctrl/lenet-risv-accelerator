@@ -1,5 +1,7 @@
 # 课题3 Lenet 手写识别加速器代码说明
 
+[卷积硬件设计与验证报告（PDF）](docs/conv_report/LeNet-convolution.pdf) · [独立卷积复测](sim/conv_audit/README.md) · [逐样本数据](sim/conv_audit/evidence/README.md)
+
 [卷积原理与硬件设计](docs/conv_lab.md) · [文件清单与分步复现](docs/conv_evidence/README.md) · [高云工程](gowin_prj/README.md)
 
 本项目使用 MNIST 训练 LeNet，将浮点模型转换为 INT8 整数模型，再用 C 复现推理，为后续 E203 SoC 与 Verilog 加速器提供参考。使用的开发板为tang mega 138K。

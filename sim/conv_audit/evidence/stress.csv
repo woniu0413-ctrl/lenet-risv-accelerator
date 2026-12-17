@@ -1,0 +1,17 @@
+sample,pattern,conv1_points,conv2_points,acc_and_relu
+0,zero,3456,1024,PASS
+1,min,3456,1024,PASS
+2,max,3456,1024,PASS
+3,alternating,3456,1024,PASS
+4,checker,3456,1024,PASS
+5,top_left,3456,1024,PASS
+6,bottom_right,3456,1024,PASS
+7,center,3456,1024,PASS
+8,channel_ramp,3456,1024,PASS
+9,random_0,3456,1024,PASS
+10,random_1,3456,1024,PASS
+11,random_2,3456,1024,PASS
+12,random_3,3456,1024,PASS
+13,random_4,3456,1024,PASS
+14,random_5,3456,1024,PASS
+15,random_6,3456,1024,PASS

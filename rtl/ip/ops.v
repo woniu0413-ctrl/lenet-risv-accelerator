@@ -7,6 +7,9 @@ module lenet_ops (
     output [14:0] weight_addr, output [6:0] param_addr,
     input signed [7:0] weight_data, input signed [31:0] bias, multiplier,
     input [5:0] shift,
+`ifdef LENET_RAW_BENCH
+    output signed [31:0] raw_out,
+`endif
     output wr_en, output [11:0] wr_addr, output signed [7:0] wr_data
 );
     wire p_busy, p_done, p_read, p_write;
@@ -34,7 +37,11 @@ module lenet_ops (
 
     lenet_conv conv(clk,rst_n,start && !busy && (op==5 || op==6),op==6,
         c_busy,c_done,c_read,c_src,rd_data,c_weight,c_param,weight_data,
-        bias,multiplier,shift,c_write,c_dst,c_data);
+        bias,multiplier,shift,
+`ifdef LENET_RAW_BENCH
+        raw_out,
+`endif
+        c_write,c_dst,c_data);
 
     lenet_pool pool (
         .clk(clk), .rst_n(rst_n), .start(start && !busy && op < 2),
